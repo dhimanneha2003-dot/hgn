@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -724,6 +724,8 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 6px;
 }
 
@@ -929,6 +931,47 @@ button {
 .c-type { color: #059669; font-weight: 600; }
 .c-str { color: #d97706; }
 .c-num { color: #db2777; font-weight: 600; }
+
+/* Cloud IT Infrastructure Preview Tab */
+.cloud-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cloud-node-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.cloud-node-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cloud-node-top strong {
+  font-size: 0.82rem;
+}
+
+.cloud-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.cloud-node-card p {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
 
 /* Marquee Ticker */
 .marquee-section {
@@ -1762,7 +1805,8 @@ button {
   .services-grid,
   .portfolio-grid,
   .metrics-grid,
-  .modal-grid {
+  .modal-grid,
+  .cloud-nodes-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1939,7 +1983,8 @@ button {
               <div class="window-tabs" role="tablist" aria-label="HGN Live Capability Preview">
                 <button class="win-tab active" data-tab="crm" role="tab" aria-selected="true">Zoho CRM</button>
                 <button class="win-tab" data-tab="web" role="tab" aria-selected="false">Web UI</button>
-                <button class="win-tab" data-tab="it" role="tab" aria-selected="false">IT &amp; API</button>
+                <button class="win-tab" data-tab="deluge" role="tab" aria-selected="false">Deluge</button>
+                <button class="win-tab" data-tab="it" role="tab" aria-selected="false">IT Systems</button>
               </div>
             </div>
 
@@ -2039,11 +2084,11 @@ button {
               </div>
             </div>
 
-            <!-- Tab 3: IT & API Deluge -->
-            <div class="window-body" id="tab-it">
+            <!-- Tab 3: Deluge Automations -->
+            <div class="window-body" id="tab-deluge">
               <div class="crm-header">
                 <div>
-                  <span class="mono-tag">DELUGE &bull; REST WEBHOOKS &bull; CLOUD IT</span>
+                  <span class="mono-tag">DELUGE &bull; REST WEBHOOKS &bull; WORKFLOWS</span>
                   <h3>Automated CRM &amp; ERP Sync</h3>
                 </div>
                 <span class="status-pill"><span class="pulse-dot green"></span> 200 OK</span>
@@ -2057,6 +2102,54 @@ button {
   });
   <span class="c-type">zoho.cliq</span>.<span class="c-fn">postToChannel</span>(<span class="c-str">"sales-alerts"</span>, resp);
 }</code></pre>
+            </div>
+
+            <!-- Tab 4: Scalable IT Systems -->
+            <div class="window-body" id="tab-it">
+              <div class="crm-header">
+                <div>
+                  <span class="mono-tag">CLOUD INFRASTRUCTURE &bull; Zoho ONE</span>
+                  <h3>Scalable IT &amp; Workspace Architecture</h3>
+                </div>
+                <span class="status-pill"><span class="pulse-dot green"></span> 99.2% SLA</span>
+              </div>
+              <div class="cloud-nodes-grid">
+                <div class="cloud-node-card">
+                  <div class="cloud-node-top">
+                    <strong>Zoho Mail &amp; DNS</strong>
+                    <span class="cloud-badge">SPF / DKIM</span>
+                  </div>
+                  <p>Verified business domain routing with zero-spam deliverability.</p>
+                </div>
+                <div class="cloud-node-card">
+                  <div class="cloud-node-top">
+                    <strong>Cloud Hosting</strong>
+                    <span class="cloud-badge">SSL Active</span>
+                  </div>
+                  <p>Edge-cached deployments with automated daily backups.</p>
+                </div>
+                <div class="cloud-node-card">
+                  <div class="cloud-node-top">
+                    <strong>Zoho Books &amp; Desk</strong>
+                    <span class="cloud-badge">Synced</span>
+                  </div>
+                  <p>Unified GST billing, ticketing, and inventory permissions.</p>
+                </div>
+                <div class="cloud-node-card">
+                  <div class="cloud-node-top">
+                    <strong>API Gateways</strong>
+                    <span class="cloud-badge">14ms</span>
+                  </div>
+                  <p>Secure REST webhooks linking web forms, WhatsApp, and ERP.</p>
+                </div>
+              </div>
+              <div class="crm-footer-bar">
+                <div class="progress-label">
+                  <span>Infrastructure Health &amp; Sync Uptime</span>
+                  <strong>99.2%</strong>
+                </div>
+                <div class="mini-bar-track"><div class="mini-bar-fill" style="width: 99%"></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -2693,29 +2786,59 @@ button {
   });
 
   // ------------------------------------------------------------------------
-  // 4. Kinetic Typed Specialty Text
+  // 4. Hero Studio Mockup Tab Switcher (Synced with Typed Text)
+  // ------------------------------------------------------------------------
+  const winTabs = document.querySelectorAll(".win-tab");
+  const winBodies = document.querySelectorAll(".window-body");
+  let manualPauseUntil = 0;
+
+  const activatePreviewTab = (target) => {
+    if (!target) return;
+    winTabs.forEach((t) => {
+      const isMatch = t.getAttribute("data-tab") === target;
+      t.classList.toggle("active", isMatch);
+      t.setAttribute("aria-selected", String(isMatch));
+    });
+
+    winBodies.forEach((body) => {
+      body.classList.toggle("active", body.id === `tab-${target}`);
+    });
+  };
+
+  winTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      manualPauseUntil = Date.now() + 8000;
+      activatePreviewTab(tab.getAttribute("data-tab"));
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // 5. Kinetic Typed Specialty Text (Drives Right-Side Preview)
   // ------------------------------------------------------------------------
   const typedEl = document.getElementById("typedText");
-  const phrases = [
-    "Zoho CRM Pipelines",
-    "Animated Websites",
-    "Deluge Automations",
-    "Scalable IT Systems"
+  const specialties = [
+    { text: "Zoho CRM Pipelines", tab: "crm" },
+    { text: "Animated Websites", tab: "web" },
+    { text: "Deluge Automations", tab: "deluge" },
+    { text: "Scalable IT Systems", tab: "it" }
   ];
 
   if (typedEl && !prefersReducedMotion) {
     let phraseIdx = 0;
-    let charIdx = phrases[0].length;
+    let charIdx = specialties[0].text.length;
     let deleting = true;
 
     const tickType = () => {
-      const current = phrases[phraseIdx];
+      const current = specialties[phraseIdx].text;
       if (deleting) {
         charIdx--;
         typedEl.textContent = current.slice(0, charIdx);
         if (charIdx === 0) {
           deleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
+          phraseIdx = (phraseIdx + 1) % specialties.length;
+          if (Date.now() >= manualPauseUntil) {
+            activatePreviewTab(specialties[phraseIdx].tab);
+          }
           setTimeout(tickType, 320);
           return;
         }
@@ -2736,7 +2859,7 @@ button {
   }
 
   // ------------------------------------------------------------------------
-  // 5. Hero Interactive Canvas (Connected CRM / IT Nodes)
+  // 6. Hero Interactive Canvas (Connected CRM / IT Nodes)
   // ------------------------------------------------------------------------
   const canvas = document.getElementById("heroCanvas");
   if (canvas && !prefersReducedMotion) {
@@ -2812,28 +2935,6 @@ button {
 
     render();
   }
-
-  // ------------------------------------------------------------------------
-  // 6. Hero Studio Mockup Tab Switcher
-  // ------------------------------------------------------------------------
-  const winTabs = document.querySelectorAll(".win-tab");
-  const winBodies = document.querySelectorAll(".window-body");
-
-  winTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-tab");
-      winTabs.forEach((t) => {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-
-      winBodies.forEach((body) => {
-        body.classList.toggle("active", body.id === `tab-${target}`);
-      });
-    });
-  });
 
   // ------------------------------------------------------------------------
   // 7. Service Card Subtle 3D Tilt on Hover
@@ -3090,4 +3191,3 @@ button {
 </script>
 </body>
 </html>
-
